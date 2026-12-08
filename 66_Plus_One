@@ -1,0 +1,63 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* plusOne(int* digits, int digitsSize, int* returnSize) {
+
+    int *ptr, *ptr1;
+    ptr=(int*) malloc (100 * sizeof(int));
+    ptr1=(int*) malloc (100 * sizeof(int));
+    int i;
+
+    if(digits[digitsSize-1]<9){
+        digits[digitsSize-1]=digits[digitsSize-1] + 1;
+        *returnSize=digitsSize;
+        return digits;
+    }
+
+    i=digitsSize-1;
+    int j=0;
+
+        while(i>=0){
+
+            if(digits[i]==9){
+                ptr[j]=0;
+                i--;
+                j++;
+            }
+
+            else
+                break;
+        }
+
+
+        if(i==-1 && ptr[j-1]==0){
+            ptr[j]=1;   
+        }
+
+
+        if(i>=0){
+            digits[i]=digits[i]+1;
+            ptr[j]=digits[i];
+            j++;
+            i--;
+
+            while(i>=0){
+                ptr[j]=digits[i];
+                j++;
+                i--;
+            }
+            j--;
+            }
+
+            int stop=j;
+            int p;
+
+            for(p=0; p<=stop; p++){
+                ptr1[p]=ptr[j];
+                j--;
+            }
+
+     *returnSize=p;
+     return ptr1;
+
+}
